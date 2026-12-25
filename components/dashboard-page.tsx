@@ -50,7 +50,8 @@ export const DashboardPage = () => {
             if (clubData) clubsData.push(clubData);
 
             if (clubData?.discussions) {
-              allDiscussions.push(...Object.values(clubData.discussions));
+              allDiscussions.push(...Object.entries(clubData.discussions)
+                .map(([discussionId, discussion]) => ({ ...discussion, clubId, discussionId })));
           }
           }
 
@@ -142,7 +143,7 @@ export const DashboardPage = () => {
                           {club.name}
                         </CardTitle>
                         <CardDescription className="text-[#A0522D]">
-                          Currently reading: {club.name} {/* Assuming a `book` field for this */}
+                          Currently reading: {club.book}
                         </CardDescription>
                       </CardHeader>
                       <CardContent>
@@ -151,7 +152,7 @@ export const DashboardPage = () => {
                         </p>
                       </CardContent>
                       <CardFooter>
-                        <Link href="/club-page">
+                        <Link href={`/club-page?clubId=${club.clubId}`}>
                           <Button
                             variant="outline"
                             className="w-full text-[#8B4513] border-[#8B4513] hover:bg-[#F5F5DC]"
@@ -186,13 +187,13 @@ export const DashboardPage = () => {
                       No discussions yet.
                     </div>
                   ) : (
-                    Object.entries(discussions).map(([discussionKey, discussion]) => (
+                    discussions.map((discussion) => (
                       <li
-                        key={discussionKey}
+                        key={`${discussion.clubId}/${discussion.discussionId}`}
                         className="p-4 hover:bg-[#F5F5DC] transition-colors"
                       >
                         <Link
-                          href={`/discussion-page/0XVhVkjNfcNUlioYtkAl/${discussionKey}`} // Implement clubId fetch dynamically later
+                          href={`/discussion-page/${discussion.clubId}/${discussion.discussionId}`}
                           className="block"
                         >
                           <div className="flex justify-between items-center">
