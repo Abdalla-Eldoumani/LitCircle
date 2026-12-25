@@ -1,10 +1,5 @@
 "use client";
 
-/*
-! TODO: Tweak the page so that it contains actual data from the database not just mock data.
-! Also, this page would be different when the user is a regular user and when the user is an admin/manager.
-*/
-
 /* Eslint Disable */
 /* eslint-disable @typescript-eslint/no-unused-vars */
 /* eslint-disable @typescript-eslint/no-unsafe-assignment */
@@ -81,7 +76,9 @@ export const ClubPage = () => {
           const clubData = await getClubFromFirestore(clubId);
           setClubData(clubData);
           if (clubData?.discussions) {
-            setDiscussionsData(Object.values(clubData.discussions));
+            // A discussion's id is its key in the club, so carry it along for the link.
+            setDiscussionsData(Object.entries(clubData.discussions)
+              .map(([discussionId, discussion]) => ({ ...discussion, discussionId })));
           };
         }
       } catch (error) {
@@ -92,7 +89,7 @@ export const ClubPage = () => {
     }
 
     fetchClubData()
-  }, [clubData]);
+  }, [clubId]);
 
   if (loading) {
     return  <div className="flex items-center justify-center min-h-screen">
@@ -220,10 +217,7 @@ export const ClubPage = () => {
                           className="p-4 hover:bg-[#F5F5DC] transition-colors"
                         >
                           <Link
-                            href={{
-                              pathname: "/discussion-page",
-                              query: { id: discussion.discussionId },
-                            }}
+                            href={`/discussion-page/${clubId}/${discussion.discussionId}`}
                             className="block"
                           >
                             <div className="flex justify-between items-center">
