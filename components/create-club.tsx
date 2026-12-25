@@ -29,7 +29,7 @@ export const CreateClub = () => {
   useEffect(() => {
     const user = auth.currentUser;
     if (!user) {
-      router.push("/login");
+      router.push("/sign-in");
       setError("You must be logged in to create a club.");
       return;
     }
@@ -60,7 +60,7 @@ export const CreateClub = () => {
     setLoading(true);
 
     try {
-      await addClubToFirestore({
+      const clubId = await addClubToFirestore({
         name,
         bio,
         book,
@@ -76,7 +76,7 @@ export const CreateClub = () => {
       });
 
       toast.success("Club created successfully.");
-      router.push("/club-page");
+      router.push(`/club-page?clubId=${clubId}`);
     } catch (error) {
       console.error("Create club error:", error);
       setError("Failed to create club. Please try again.");
