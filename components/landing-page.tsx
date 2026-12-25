@@ -10,7 +10,7 @@
 /* esling-disable @typescript-eslint/no-wrapper-object-types */
 
 import Link from "next/link";
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { doc, getDoc } from "firebase/firestore";
 import { Button } from "@/components/ui/button";
 import { BookOpen, MessageCircle, TrendingUp, Search, BookmarkPlus } from "lucide-react";
@@ -34,11 +34,14 @@ export const LandingPage = () => {
   const router = useRouter();
   const [books, setBooks] = useState<Book[]>([]);
 
-  const fetchBooks = async () => {
-    const books = await getBooksFromFirestore();
-    setBooks(books as unknown as Book[]);
-  };
-  fetchBooks();
+  // Loading sets state, so doing it while rendering would read the books again on every render.
+  useEffect(() => {
+    const fetchBooks = async () => {
+      const books = await getBooksFromFirestore();
+      setBooks(books as unknown as Book[]);
+    };
+    fetchBooks();
+  }, []);
   const [avatarURL, setAvatarURL] = useState("");
   const [username, setUsername] = useState("");
 
@@ -46,22 +49,24 @@ export const LandingPage = () => {
     router.push("/profile-page");
   };
 
-  const getUserData = async () => {
-    if (!user) return;
+  useEffect(() => {
+    const getUserData = async () => {
+      if (!user) return;
 
-    const userDoc = doc(db, "users", user.uid);
-    const userSnap = await getDoc(userDoc);
-    if (userSnap.exists()) {
-      const data = userSnap.data();
-      // Get avatar URL
-      if (data.avatarURL) { setAvatarURL(data.avatarURL); }
-      else { setAvatarURL(""); }
-      // Get username
-      if (data.username) { setUsername(data.username); }
-      else { setUsername(""); }
-    }
-  };
-  getUserData();
+      const userDoc = doc(db, "users", user.uid);
+      const userSnap = await getDoc(userDoc);
+      if (userSnap.exists()) {
+        const data = userSnap.data();
+        // Get avatar URL
+        if (data.avatarURL) { setAvatarURL(data.avatarURL); }
+        else { setAvatarURL(""); }
+        // Get username
+        if (data.username) { setUsername(data.username); }
+        else { setUsername(""); }
+      }
+    };
+    getUserData();
+  }, [user]);
 
   return (
     <div className="flex flex-col min-h-screen bg-[#F5F5DC] px-4 md:px-8 lg:px-16 mx-auto">
