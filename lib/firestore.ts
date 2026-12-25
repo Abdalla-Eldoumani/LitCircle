@@ -224,7 +224,7 @@ export const addClubToFirestore = async ({
   memberCount = 0,
   onlineCount = 0,
   rank = "",
-}: Omit<Club, "clubId" | "createdAt" | "discussions">): Promise<void> => {
+}: Omit<Club, "clubId" | "createdAt" | "discussions">): Promise<string> => {
   const clubRef = doc(clubsCollection);
 
   await setDoc(clubRef, {
@@ -245,6 +245,7 @@ export const addClubToFirestore = async ({
   });
 
   console.log(`Club ${name} added successfully.`);
+  return clubRef.id;
 };
 
 // Get a Club by ID
