@@ -42,7 +42,7 @@ export const ManageClub = () => {
   useEffect(() => {
     const user = auth.currentUser;
     if (!user) {
-      router.push("/login");
+      router.push("/sign-in");
       setError("You must be logged in to manage a club.");
       return;
     }
