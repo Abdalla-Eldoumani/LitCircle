@@ -126,7 +126,6 @@ export const LandingPage = () => {
               <Button size="lg" variant="outline" className="border-[#8B4513] text-[#8B4513] hover:bg-[#8B4513] hover:text-[#F5F5DC]">Browse Discussions</Button>
             </div>
           </div>
-          <div className="absolute inset-0 -z-10 h-full w-full bg-[url('/placeholder.svg')] bg-cover bg-center opacity-10" />
         </section>
         <section id="about" className="py-12 md:py-16 lg:py-20 bg-[#E6D8B5]">
           <div className="container">
