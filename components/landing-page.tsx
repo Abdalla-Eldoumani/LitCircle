@@ -161,7 +161,7 @@ export const LandingPage = () => {
         <section id="books" className="py-12 md:py-16 lg:py-20 bg-[#E6D8B5]">
           <div className="flex flex-col items-center text-center">
             <h2 className="font-serif text-2xl font-bold tracking-tighter sm:text-3xl md:text-4xl mb-8 text-[#8B4513]">Discover Your Next Read</h2>
-            <Carousel className="w-full max-w-xs">
+            <Carousel className="w-[calc(100%-7rem)] max-w-xs">
               <CarouselContent>
                 {Array.from({ length: books.length }).map((_, index) => (
                   <CarouselItem key={index}>
