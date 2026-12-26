@@ -70,7 +70,7 @@ export const LandingPage = () => {
 
   return (
     <div className="flex flex-col min-h-screen bg-[#F5F5DC] px-4 md:px-8 lg:px-16 mx-auto">
-      <header className="fixed top-0 w-full bg-[#F5F5DC]/95 backdrop-blur supports-[backdrop-filter]:bg-[#F5F5DC]/60 z-50 border-b border-[#8B4513]">
+      <header className="fixed inset-x-0 top-0 bg-[#F5F5DC]/95 backdrop-blur supports-[backdrop-filter]:bg-[#F5F5DC]/60 z-50 border-b border-[#8B4513]">
         <div className="container flex h-16 items-center justify-between mx-auto px-4 md:px-8 lg:px-16">
           <Link href="/" className="flex items-center space-x-2">
             <BookOpen className="h-6 w-6 text-[#8B4513]" />
