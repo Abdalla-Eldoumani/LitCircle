@@ -172,7 +172,7 @@ export const LandingPage = () => {
                             <Label className="text-[#8B4513] text-xl font-bold">by </Label>
                             <Label className="text-[#8B4513] text-2xl font-bold">{books[index].author}<br/></Label>
                           </div>
-                          <img src={books[index].photoURL} height="150px"/>
+                          <img src={books[index].photoURL} alt={books[index].title} height="150px"/>
                         </CardContent>
                       </Card>
                   </CarouselItem>
