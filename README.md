@@ -4,7 +4,8 @@ A course team project. It's a book club site built with Next.js and Firebase, wh
 
 [![The dashboard after signing in: your clubs, new discussions and upcoming meetings](docs/dashboard.jpg)](https://www.youtube.com/watch?v=9qBycachZH0)
 
-- [Try it](https://seng513-project-beta.vercel.app)
+The site isn't online any more. These two videos show it working, and you can run it yourself.
+
 - [Product demo](https://www.youtube.com/watch?v=9qBycachZH0)
 - [Technical demo](https://youtu.be/bemb78hv1AQ)
 
