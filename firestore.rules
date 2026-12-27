@@ -1,0 +1,56 @@
+rules_version = '2';
+
+service cloud.firestore {
+  match /databases/{database}/documents {
+    function signedIn() {
+      return request.auth != null;
+    }
+
+    function myRole() {
+      return get(/databases/$(database)/documents/users/$(request.auth.uid)).data.role;
+    }
+
+    function changes() {
+      return request.resource.data.diff(resource.data).affectedKeys();
+    }
+
+    // Emails are in here, so only you and an admin can read yours. The role is
+    // left out of what you can change, or anybody could make themselves an admin.
+    match /users/{uid} {
+      allow read, delete: if signedIn() && (request.auth.uid == uid || myRole() == 'admin');
+      allow create: if signedIn() && request.auth.uid == uid && request.resource.data.role == 'user';
+      allow update: if signedIn()
+        && ((request.auth.uid == uid && !changes().hasAny(['role'])) || myRole() == 'admin');
+    }
+
+    // Joining adds one person, the one who is signed in. Votes and messages sit
+    // inside the club's document, so everybody may change that field.
+    match /clubs/{club} {
+      allow read: if signedIn();
+      allow create: if signedIn() && myRole() in ['moderator', 'admin'];
+      allow delete: if signedIn() && myRole() == 'admin';
+      allow update: if signedIn()
+        && (myRole() in ['moderator', 'admin']
+          || changes().hasOnly(['discussions'])
+          || (changes().hasOnly(['members', 'memberCount'])
+            && request.resource.data.members.toSet().difference(resource.data.get('members', []).toSet()) == [request.auth.uid].toSet()
+            && request.resource.data.members.size() == resource.data.get('members', []).size() + 1
+            && request.resource.data.memberCount == request.resource.data.members.size()));
+    }
+
+    match /books/{book} {
+      allow read: if signedIn();
+      allow write: if signedIn() && myRole() == 'admin';
+    }
+
+    match /avatars/{avatar} {
+      allow read: if signedIn();
+      allow write: if signedIn() && myRole() == 'admin';
+    }
+
+    // The admin dashboard counts these two.
+    match /{list}/{id} {
+      allow read: if list in ['messages', 'discussions'] && signedIn() && myRole() == 'admin';
+    }
+  }
+}
