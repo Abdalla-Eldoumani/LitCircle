@@ -24,7 +24,6 @@ You can sign up, sign in and reset your password. You can look for a club by nam
 - Starting a discussion. The code to save one is there, but no page calls it yet.
 - Editing and deleting a message. The buttons don't change what's stored.
 - A message you post shows up after you reload the page.
-- What each role may do is checked in the browser. The Firestore rules aren't in this repo.
 
 ## Run it
 
@@ -39,6 +38,15 @@ NEXT_PUBLIC_FIREBASE_MESSAGING_SENDER_ID=
 NEXT_PUBLIC_FIREBASE_APP_ID=
 NEXT_PUBLIC_FIREBASE_MEASUREMENT_ID=
 ```
+
+Then put the rules on it. They keep people from reading each other's emails and from giving themselves a role.
+
+```bash
+npx firebase-tools login
+npx firebase-tools deploy --only firestore:rules --project your-project-id
+```
+
+And start it.
 
 ```bash
 npm ci
