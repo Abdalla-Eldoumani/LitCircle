@@ -187,17 +187,6 @@ export const LandingPage = () => {
       <footer className="border-t border-[#8B4513] bg-[#F5F5DC]">
         <section id="contact">
           <div className="container flex flex-col md:flex-row justify-between items-center py-8 space-y-4 md:space-y-0 px-4 md:px-8 lg:px-16">
-            <div className="flex items-center space-x-4">
-              <Link href="#" className="text-[#8B4513] hover:text-[#A0522D]">
-                Facebook
-              </Link>
-              <Link href="#" className="text-[#8B4513] hover:text-[#A0522D]">
-                Twitter
-              </Link>
-              <Link href="#" className="text-[#8B4513] hover:text-[#A0522D]">
-                Instagram
-              </Link>
-            </div>
             <div className="text-center md:text-right">
               <p className="text-m text-[#8B4513]">© 2024 LitCircle. All rights reserved.</p>
             </div>
