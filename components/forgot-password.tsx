@@ -10,9 +10,8 @@ import { useState } from 'react';
 import Link from 'next/link';
 import { useRouter } from 'next/navigation';
 import { sendPasswordResetEmail } from 'firebase/auth';
-import { collection, query, where, getDocs } from 'firebase/firestore';
 import { toast } from 'react-hot-toast';
-import { auth, db } from '@/lib/firebase';
+import { auth } from '@/lib/firebase';
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
@@ -30,14 +29,6 @@ export const ForgotPassword = () => {
     return await sendPasswordResetEmail(auth, email);
   };
 
-  const checkEmailExists = async (email: string) => {
-    const usersRef = collection(db, 'users');
-    const q = query(usersRef, where('email', '==', email));
-    const querySnapshot = await getDocs(q);
-  
-    return !querySnapshot.empty;
-  };  
-
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
     setError('');
@@ -49,22 +40,18 @@ export const ForgotPassword = () => {
   
     setLoading(true);
     try {
-      const emailExists = await checkEmailExists(email);
-      if (!emailExists) {
-        throw new Error('User not found');
-      }
-  
       await passwordReset(email);
-      setEmailMessage(true);
-      toast.success('Email sent. Check your inbox!');
     } catch (error) {
-      setError('An error occurred. Please try again.');
-      toast.error('User not found');
-      console.error(error);
-      setEmail('');
-    } finally {
-      setLoading(false);
+      // Whether an address has an account is nobody else's business, so this looks like it worked.
+      if ((error as { code?: string }).code !== 'auth/user-not-found') {
+        setError("The email couldn't be sent. Check the address and try again.");
+        setLoading(false);
+        return;
+      }
     }
+    setLoading(false);
+    setEmailMessage(true);
+    toast.success('If that address has an account, the email is on its way.');
   };  
 
   return (
@@ -111,7 +98,7 @@ export const ForgotPassword = () => {
               disabled={loading}
               className={`w-full flex justify-center py-2 px-4 rounded-md shadow-sm text-white ${loading ? 'bg-gray-400' : 'bg-[#8B4513] hover:bg-[#A0522D]'}`}
             >
-              {loading ? 'Checking Email...' : 'Reset Password'}
+              {loading ? 'Sending...' : 'Reset Password'}
             </Button>
           </form>
 
